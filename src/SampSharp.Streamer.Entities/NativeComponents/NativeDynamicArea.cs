@@ -16,61 +16,37 @@
 using SampSharp.Core.Natives.NativeObjects;
 using SampSharp.Entities.SAMP;
 
-namespace SampSharp.Streamer.Entities
+namespace SampSharp.Streamer.Entities;
+
+public class NativeDynamicArea : BaseNativeComponent
 {
-    public class NativeDynamicArea : BaseNativeComponent
-    {
-        /// <summary>
-        ///     Identifier indicating the handle is invalid.
-        /// </summary>
-        public const int InvalidId = 0xFFFF;
+    /// <summary>
+    ///     Identifier indicating the handle is invalid.
+    /// </summary>
+    public const int InvalidId = 0xFFFF;
 
-        [NativeMethod]
-        public virtual bool IsValidDynamicArea()
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual bool IsValidDynamicArea() => throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual bool DestroyDynamicArea()
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual bool DestroyDynamicArea() => throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual int GetDynamicAreaType()
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual int GetDynamicAreaType() => throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual int GetDynamicPolygonPoints(out float[] points, int maxlength)
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual int GetDynamicPolygonPoints(out float[] points, int maxlength) =>
+        throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual int GetDynamicPolygonNumberPoints()
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual int GetDynamicPolygonNumberPoints() => throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual bool IsAnyPlayerInDynamicArea(bool recheck = false)
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual bool IsAnyPlayerInDynamicArea(bool recheck = false) => throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual bool IsAnyPlayerInAnyDynamicArea(bool recheck = false)
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual bool IsAnyPlayerInAnyDynamicArea(bool recheck = false) => throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual int GetPlayerNumberDynamicAreas(int playerid)
-        {
-            throw new NativeNotImplementedException();
-        }
-    }
+    [NativeMethod]
+    public virtual int GetPlayerNumberDynamicAreas(int playerid) => throw new NativeNotImplementedException();
 }

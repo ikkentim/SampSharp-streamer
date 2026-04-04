@@ -16,25 +16,18 @@
 using SampSharp.Core.Natives.NativeObjects;
 using SampSharp.Entities.SAMP;
 
-namespace SampSharp.Streamer.Entities
+namespace SampSharp.Streamer.Entities;
+
+public class NativeDynamicPickup : BaseNativeComponent
 {
-    public class NativeDynamicPickup : BaseNativeComponent
-    {
-        /// <summary>
-        ///     Identifier indicating the handle is invalid.
-        /// </summary>
-        public const int InvalidId = 0xFFFF;
+    /// <summary>
+    ///     Identifier indicating the handle is invalid.
+    /// </summary>
+    public const int InvalidId = 0xFFFF;
 
-        [NativeMethod]
-        public virtual bool IsValidDynamicPickup()
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual bool IsValidDynamicPickup() => throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual int DestroyDynamicPickup()
-        {
-            throw new NativeNotImplementedException();
-        }
-    }
+    [NativeMethod]
+    public virtual int DestroyDynamicPickup() => throw new NativeNotImplementedException();
 }

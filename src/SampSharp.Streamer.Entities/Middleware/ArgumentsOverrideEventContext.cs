@@ -16,21 +16,20 @@
 using System;
 using SampSharp.Entities;
 
-namespace SampSharp.Streamer.Entities
+namespace SampSharp.Streamer.Entities;
+
+internal class ArgumentsOverrideEventContext : EventContext
 {
-    internal class ArgumentsOverrideEventContext : EventContext
+    public ArgumentsOverrideEventContext(int argumentCount)
     {
-        public ArgumentsOverrideEventContext(int argumentCount)
-        {
-            Arguments = new object[argumentCount];
-        }
-
-        public EventContext BaseContext { get; set; }
-
-        public override string Name => BaseContext.Name;
-
-        public override object[] Arguments { get; }
-
-        public override IServiceProvider EventServices => BaseContext.EventServices;
+        Arguments = new object[argumentCount];
     }
+
+    public EventContext BaseContext { get; set; }
+
+    public override string Name => BaseContext.Name;
+
+    public override object[] Arguments { get; }
+
+    public override IServiceProvider EventServices => BaseContext.EventServices;
 }

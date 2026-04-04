@@ -16,32 +16,35 @@
 using SampSharp.Entities;
 using SampSharp.Entities.SAMP;
 
-namespace SampSharp.Streamer.Entities
+namespace SampSharp.Streamer.Entities;
+
+internal class PlayerEnterDynamicRaceCheckpointMiddleware
 {
-    internal class PlayerEnterDynamicRaceCheckpointMiddleware
+    private readonly EventDelegate _next;
+
+    public PlayerEnterDynamicRaceCheckpointMiddleware(EventDelegate next)
     {
-        private readonly EventDelegate _next;
+        _next = next;
+    }
 
-        public PlayerEnterDynamicRaceCheckpointMiddleware(EventDelegate next)
+    public object Invoke(EventContext context, IEntityManager entityManager)
+    {
+        var playerEntity = SampEntities.GetPlayerId((int)context.Arguments[0]);
+        var raceCheckpointEntity = StreamerEntities.GetDynamicRaceCheckpointId((int)context.Arguments[1]);
+
+        if (!entityManager.Exists(playerEntity))
         {
-            _next = next;
+            return null;
         }
 
-        public object Invoke(EventContext context, IEntityManager entityManager)
+        if (!entityManager.Exists(raceCheckpointEntity))
         {
-            var playerEntity = SampEntities.GetPlayerId((int)context.Arguments[0]);
-            var raceCheckpointEntity = StreamerEntities.GetDynamicRaceCheckpointId((int)context.Arguments[1]);
-
-            if (!entityManager.Exists(playerEntity))
-                return null;
-
-            if (!entityManager.Exists(raceCheckpointEntity))
-                return null;
-
-            context.Arguments[0] = playerEntity;
-            context.Arguments[1] = raceCheckpointEntity;
-
-            return _next(context);
+            return null;
         }
+
+        context.Arguments[0] = playerEntity;
+        context.Arguments[1] = raceCheckpointEntity;
+
+        return _next(context);
     }
 }

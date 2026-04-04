@@ -16,14 +16,11 @@
 using SampSharp.Core.Natives.NativeObjects;
 using SampSharp.Entities;
 
-namespace SampSharp.Streamer.Entities
+namespace SampSharp.Streamer.Entities;
+
+public class NativeDynamicWorldObject : NativeComponent
 {
-    public class NativeDynamicWorldObject : NativeComponent
-    {
-        [NativeMethod(Function = "Streamer_ToggleItem")]
-        public virtual bool ToggleItem(int playerid, int type, int id, bool toggle)
-        {
-            throw new NativeNotImplementedException();
-        }
-    }
+    [NativeMethod(Function = "Streamer_ToggleItem")]
+    public virtual bool ToggleItem(int playerid, int type, int id, bool toggle) =>
+        throw new NativeNotImplementedException();
 }

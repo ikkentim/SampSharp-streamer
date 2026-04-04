@@ -16,25 +16,18 @@
 using SampSharp.Core.Natives.NativeObjects;
 using SampSharp.Entities.SAMP;
 
-namespace SampSharp.Streamer.Entities
+namespace SampSharp.Streamer.Entities;
+
+public class NativeDynamicRaceCheckpoint : BaseNativeComponent
 {
-    public class NativeDynamicRaceCheckpoint : BaseNativeComponent
-    {
-        /// <summary>
-        ///     Identifier indicating the handle is invalid.
-        /// </summary>
-        public const int InvalidId = 0xFFFF;
+    /// <summary>
+    ///     Identifier indicating the handle is invalid.
+    /// </summary>
+    public const int InvalidId = 0xFFFF;
 
-        [NativeMethod]
-        public virtual bool IsValidDynamicRaceCP()
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual bool IsValidDynamicRaceCP() => throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual bool DestroyDynamicRaceCP()
-        {
-            throw new NativeNotImplementedException();
-        }
-    }
+    [NativeMethod]
+    public virtual bool DestroyDynamicRaceCP() => throw new NativeNotImplementedException();
 }

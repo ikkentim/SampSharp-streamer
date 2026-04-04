@@ -16,37 +16,38 @@
 using SampSharp.Entities;
 using SampSharp.Entities.SAMP;
 
-namespace SampSharp.Streamer.Entities
+namespace SampSharp.Streamer.Entities;
+
+internal class PlayerShootDynamicObjectMiddleware
 {
-    internal class PlayerShootDynamicObjectMiddleware
+    private readonly ArgumentsOverrideEventContext _context = new(4);
+    private readonly EventDelegate _next;
+
+    public PlayerShootDynamicObjectMiddleware(EventDelegate next)
     {
-        private readonly ArgumentsOverrideEventContext _context = new ArgumentsOverrideEventContext(4);
-        private readonly EventDelegate _next;
+        _next = next;
+    }
 
-        public PlayerShootDynamicObjectMiddleware(EventDelegate next)
+    public object Invoke(EventContext context)
+    {
+        var inArgs = context.Arguments;
+
+        var playerEntity = SampEntities.GetPlayerId((int)inArgs[0]);
+        var objectEntity = StreamerEntities.GetDynamicObjectId((int)inArgs[2]);
+
+        if (!objectEntity)
         {
-            _next = next;
+            return null;
         }
 
-        public object Invoke(EventContext context)
-        {
-            var inArgs = context.Arguments;
+        _context.BaseContext = context;
 
-            var playerEntity = SampEntities.GetPlayerId((int)inArgs[0]);
-            var objectEntity = StreamerEntities.GetDynamicObjectId((int)inArgs[2]);
+        var args = _context.Arguments;
+        args[0] = playerEntity;
+        args[1] = (Weapon)inArgs[1]; // weaponid
+        args[2] = objectEntity;
+        args[3] = new Vector3((float)inArgs[3], (float)inArgs[4], (float)inArgs[5]); // position
 
-            if (!objectEntity)
-                return null;
-
-            _context.BaseContext = context;
-
-            var args = _context.Arguments;
-            args[0] = playerEntity;
-            args[1] = (Weapon)inArgs[1]; // weaponid
-            args[2] = objectEntity;
-            args[3] = new Vector3((float)inArgs[3], (float)inArgs[4], (float)inArgs[5]); // position
-
-            return _next(_context);
-        }
+        return _next(_context);
     }
 }

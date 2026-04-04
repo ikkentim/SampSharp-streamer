@@ -16,37 +16,26 @@
 using SampSharp.Core.Natives.NativeObjects;
 using SampSharp.Entities.SAMP;
 
-namespace SampSharp.Streamer.Entities
+namespace SampSharp.Streamer.Entities;
+
+public class NativeDynamicTextLabel : BaseNativeComponent
 {
-    public class NativeDynamicTextLabel : BaseNativeComponent
-    {
-        /// <summary>
-        ///     Identifier indicating the handle is invalid.
-        /// </summary>
-        public const int InvalidId = 0xFFFF;
+    /// <summary>
+    ///     Identifier indicating the handle is invalid.
+    /// </summary>
+    public const int InvalidId = 0xFFFF;
 
-        [NativeMethod]
-        public virtual bool IsValidDynamic3DTextLabel()
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual bool IsValidDynamic3DTextLabel() => throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual bool DestroyDynamic3DTextLabel()
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual bool DestroyDynamic3DTextLabel() => throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual int GetDynamic3DTextLabelText(out string text, int maxlength)
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual int GetDynamic3DTextLabelText(out string text, int maxlength) =>
+        throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual int UpdateDynamic3DTextLabelText(int color, string text)
-        {
-            throw new NativeNotImplementedException();
-        }
-    }
+    [NativeMethod]
+    public virtual int UpdateDynamic3DTextLabelText(int color, string text) =>
+        throw new NativeNotImplementedException();
 }

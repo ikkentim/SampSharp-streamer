@@ -16,32 +16,35 @@
 using SampSharp.Entities;
 using SampSharp.Entities.SAMP;
 
-namespace SampSharp.Streamer.Entities
+namespace SampSharp.Streamer.Entities;
+
+internal class PlayerEnterDynamicAreaMiddleware
 {
-    internal class PlayerEnterDynamicAreaMiddleware
+    private readonly EventDelegate _next;
+
+    public PlayerEnterDynamicAreaMiddleware(EventDelegate next)
     {
-        private readonly EventDelegate _next;
+        _next = next;
+    }
 
-        public PlayerEnterDynamicAreaMiddleware(EventDelegate next)
+    public object Invoke(EventContext context, IEntityManager entityManager)
+    {
+        var playerEntity = SampEntities.GetPlayerId((int)context.Arguments[0]);
+        var areaEntity = StreamerEntities.GetDynamicAreaId((int)context.Arguments[1]);
+
+        if (!entityManager.Exists(playerEntity))
         {
-            _next = next;
+            return null;
         }
 
-        public object Invoke(EventContext context, IEntityManager entityManager)
+        if (!entityManager.Exists(areaEntity))
         {
-            var playerEntity = SampEntities.GetPlayerId((int)context.Arguments[0]);
-            var areaEntity = StreamerEntities.GetDynamicAreaId((int)context.Arguments[1]);
-
-            if (!entityManager.Exists(playerEntity))
-                return null;
-
-            if (!entityManager.Exists(areaEntity))
-                return null;
-
-            context.Arguments[0] = playerEntity;
-            context.Arguments[1] = areaEntity;
-
-            return _next(context);
+            return null;
         }
+
+        context.Arguments[0] = playerEntity;
+        context.Arguments[1] = areaEntity;
+
+        return _next(context);
     }
 }

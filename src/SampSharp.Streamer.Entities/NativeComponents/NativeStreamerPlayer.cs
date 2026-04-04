@@ -16,84 +16,56 @@
 using SampSharp.Core.Natives.NativeObjects;
 using SampSharp.Entities.SAMP;
 
-namespace SampSharp.Streamer.Entities
+namespace SampSharp.Streamer.Entities;
+
+public class NativeStreamerPlayer : BaseNativeComponent
 {
-    public class NativeStreamerPlayer : BaseNativeComponent
-    {
-        #region Objects
+    #region Objects
 
-        [NativeMethod]
-        public virtual void EditDynamicObject(int dynamicObjectId)
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual void EditDynamicObject(int dynamicObjectId) => throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual int GetPlayerCameraTargetDynObject()
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual int GetPlayerCameraTargetDynObject() => throw new NativeNotImplementedException();
 
-        #endregion
+    #endregion
 
-        #region Checkpoints
+    #region Checkpoints
 
-        [NativeMethod]
-        public virtual bool IsPlayerInDynamicCP(int dynamicCheckpointId)
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual bool IsPlayerInDynamicCP(int dynamicCheckpointId) => throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual int GetPlayerVisibleDynamicCP()
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual int GetPlayerVisibleDynamicCP() => throw new NativeNotImplementedException();
 
-        #endregion
+    #endregion
 
-        #region Race Checkpoints
+    #region Race Checkpoints
 
-        [NativeMethod]
-        public virtual bool IsPlayerInDynamicRaceCP(int dynamicRaceCheckpointId)
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual bool IsPlayerInDynamicRaceCP(int dynamicRaceCheckpointId) =>
+        throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual int GetPlayerVisibleDynamicRaceCP()
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual int GetPlayerVisibleDynamicRaceCP() => throw new NativeNotImplementedException();
 
-        #endregion
+    #endregion
 
-        #region Area
+    #region Area
 
-        [NativeMethod]
-        public virtual bool IsPlayerInDynamicArea(int dynamicAreaId, bool recheck = false)
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual bool IsPlayerInDynamicArea(int dynamicAreaId, bool recheck = false) =>
+        throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual bool IsPlayerInAnyDynamicArea(bool recheck = false)
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual bool IsPlayerInAnyDynamicArea(bool recheck = false) => throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual int GetPlayerNumberDynamicAreas()
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual int GetPlayerNumberDynamicAreas() => throw new NativeNotImplementedException();
 
-        [NativeMethod]
-        public virtual int GetPlayerDynamicAreas(out int[] areas, int maxlength)
-        {
-            throw new NativeNotImplementedException();
-        }
+    [NativeMethod]
+    public virtual int GetPlayerDynamicAreas(out int[] areas, int maxlength) =>
+        throw new NativeNotImplementedException();
 
-        #endregion
-    }
+    #endregion
 }

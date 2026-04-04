@@ -16,32 +16,35 @@
 using SampSharp.Entities;
 using SampSharp.Entities.SAMP;
 
-namespace SampSharp.Streamer.Entities
+namespace SampSharp.Streamer.Entities;
+
+internal class StreamerPlayerConnectMiddleware
 {
-    internal class StreamerPlayerConnectMiddleware
+    private readonly EventDelegate _next;
+
+    public StreamerPlayerConnectMiddleware(EventDelegate next)
     {
-        private readonly EventDelegate _next;
+        _next = next;
+    }
 
-        public StreamerPlayerConnectMiddleware(EventDelegate next)
+    public object Invoke(EventContext context, IEntityManager entityManager)
+    {
+        var entity = (EntityId)context.Arguments[0];
+
+        if (!entityManager.Exists(entity))
         {
-            _next = next;
+            return null;
         }
 
-        public object Invoke(EventContext context, IEntityManager entityManager)
+        if (!entity.IsOfType(SampEntities.PlayerType))
         {
-            var entity = (EntityId)context.Arguments[0];
-
-            if (!entityManager.Exists(entity))
-                return null;
-
-            if (!entity.IsOfType(SampEntities.PlayerType))
-                return null;
-                
-            entityManager.AddComponent<NativeStreamerPlayer>(entity);
-
-            context.Arguments[0] = entity;
-
-            return _next(context);
+            return null;
         }
+
+        entityManager.AddComponent<NativeStreamerPlayer>(entity);
+
+        context.Arguments[0] = entity;
+
+        return _next(context);
     }
 }
