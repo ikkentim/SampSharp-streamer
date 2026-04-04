@@ -1,13 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netstandard2.1</TargetFramework>
+    <TargetFramework>net9.0</TargetFramework>
+    <BaseOutputPath>..\..\bin\</BaseOutputPath>
     <Title>Streamer Wrapper for SampSharp.Entities</Title>
     <Description>A SampSharp wrapper for Incognito's streamer plugin.</Description>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="SampSharp.Entities" Version="0.10.0" />
+    <ProjectReference Include="../../../SampSharp/src/SampSharp.Core/SampSharp.Core.csproj"/>
+    <ProjectReference Include="../../../SampSharp/src/SampSharp.Entities/SampSharp.Entities.csproj"/>
   </ItemGroup>
 
 </Project>

@@ -13,41 +13,40 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-namespace SampSharp.Streamer.Entities
+namespace SampSharp.Streamer.Entities;
+
+/// <summary>
+///     Contains types of areas a see <see cref="DynamicArea" /> can cover.
+/// </summary>
+public enum AreaType
 {
     /// <summary>
-    /// Contains types of areas a see <see cref="DynamicArea"/> can cover.
+    ///     A circular area
     /// </summary>
-    public enum AreaType
-    {
-        /// <summary>
-        /// A circular area
-        /// </summary>
-        Circle = 0,
+    Circle = 0,
 
-        /// <summary>
-        /// A cylindrical area.
-        /// </summary>
-        Cylinder = 1,
+    /// <summary>
+    ///     A cylindrical area.
+    /// </summary>
+    Cylinder = 1,
 
-        /// <summary>
-        /// A spherical area
-        /// </summary>
-        Sphere = 2,
+    /// <summary>
+    ///     A spherical area
+    /// </summary>
+    Sphere = 2,
 
-        /// <summary>
-        /// A rectangular area.
-        /// </summary>
-        Rectangle = 3,
+    /// <summary>
+    ///     A rectangular area.
+    /// </summary>
+    Rectangle = 3,
 
-        /// <summary>
-        /// A cuboidal area.
-        /// </summary>
-        Cuboid = 4,
+    /// <summary>
+    ///     A cuboidal area.
+    /// </summary>
+    Cuboid = 4,
 
-        /// <summary>
-        /// A polygonal area.
-        /// </summary>
-        Polygon = 5
-    }
+    /// <summary>
+    ///     A polygonal area.
+    /// </summary>
+    Polygon = 5
 }

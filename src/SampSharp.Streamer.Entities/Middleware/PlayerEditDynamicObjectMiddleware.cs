@@ -16,37 +16,38 @@
 using SampSharp.Entities;
 using SampSharp.Entities.SAMP;
 
-namespace SampSharp.Streamer.Entities
+namespace SampSharp.Streamer.Entities;
+
+internal class PlayerEditDynamicObjectMiddleware
 {
-    internal class PlayerEditDynamicObjectMiddleware
+    private readonly ArgumentsOverrideEventContext _context = new(5);
+    private readonly EventDelegate _next;
+
+    public PlayerEditDynamicObjectMiddleware(EventDelegate next)
     {
-        private readonly ArgumentsOverrideEventContext _context = new ArgumentsOverrideEventContext(5);
-        private readonly EventDelegate _next;
+        _next = next;
+    }
 
-        public PlayerEditDynamicObjectMiddleware(EventDelegate next)
+    public object Invoke(EventContext context)
+    {
+        var inArgs = context.Arguments;
+        var playerEntity = SampEntities.GetPlayerId((int)inArgs[0]);
+        var objectEntity = StreamerEntities.GetDynamicObjectId((int)inArgs[1]);
+
+        if (!objectEntity)
         {
-            _next = next;
+            return null;
         }
 
-        public object Invoke(EventContext context)
-        {
-            var inArgs = context.Arguments;
-            var playerEntity = SampEntities.GetPlayerId((int)inArgs[0]);
-            var objectEntity = StreamerEntities.GetDynamicObjectId((int)inArgs[1]);
+        _context.BaseContext = context;
 
-            if (!objectEntity)
-                return null;
+        var args = _context.Arguments;
+        args[0] = playerEntity;
+        args[1] = objectEntity;
+        args[2] = inArgs[2]; // response
+        args[3] = new Vector3((float)inArgs[3], (float)inArgs[4], (float)inArgs[5]); // position
+        args[4] = new Vector3((float)inArgs[6], (float)inArgs[7], (float)inArgs[8]); // rotation
 
-            _context.BaseContext = context;
-
-            var args = _context.Arguments;
-            args[0] = playerEntity;
-            args[1] = objectEntity;
-            args[2] = inArgs[2]; // response
-            args[3] = new Vector3((float)inArgs[3], (float)inArgs[4], (float)inArgs[5]); // position
-            args[4] = new Vector3((float)inArgs[6], (float)inArgs[7], (float)inArgs[8]); // rotation
-
-            return _next(_context);
-        }
+        return _next(_context);
     }
 }

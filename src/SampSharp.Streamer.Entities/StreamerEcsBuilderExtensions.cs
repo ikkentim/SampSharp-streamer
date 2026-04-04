@@ -16,113 +16,112 @@
 using SampSharp.Entities;
 using SampSharp.Entities.SAMP;
 
-namespace SampSharp.Streamer.Entities
+namespace SampSharp.Streamer.Entities;
+
+/// <summary>
+///     Provides methods for enabling Streamer systems in an <see cref="IEcsBuilder" /> instance.
+/// </summary>
+public static class SampEcsBuilderExtensions
 {
     /// <summary>
-    /// Provides methods for enabling Streamer systems in an <see cref="IEcsBuilder" /> instance.
+    ///     Enables all dynamic object related Streamer events.
     /// </summary>
-    public static class SampEcsBuilderExtensions
+    /// <param name="builder">The builder.</param>
+    /// <returns>The builder.</returns>
+    public static IEcsBuilder EnableStreamerEvents(this IEcsBuilder builder)
     {
-        /// <summary>
-        /// Enables all dynamic object related Streamer events.
-        /// </summary>
-        /// <param name="builder">The builder.</param>
-        /// <returns>The builder.</returns>
-        public static IEcsBuilder EnableStreamerEvents(this IEcsBuilder builder)
-        {
-            builder
-                .UseMiddleware<StreamerPlayerConnectMiddleware>("OnPlayerConnect");
+        builder
+            .UseMiddleware<StreamerPlayerConnectMiddleware>("OnPlayerConnect");
 
-            builder
-                .EnableDynamicObjectEvents()
-                .EnableDynamicPickupEvents()
-                .EnableDynamicCheckpointEvents()
-                .EnableDynamicRaceCheckpointEvents()
-                .EnableDynamicAreaEvents();
+        builder
+            .EnableDynamicObjectEvents()
+            .EnableDynamicPickupEvents()
+            .EnableDynamicCheckpointEvents()
+            .EnableDynamicRaceCheckpointEvents()
+            .EnableDynamicAreaEvents();
 
-            return builder;
-        }
-        
-        /// <summary>
-        /// Enables all dynamic object related Streamer events.
-        /// </summary>
-        /// <param name="builder">The builder.</param>
-        /// <returns>The builder.</returns>
-        public static IEcsBuilder EnableDynamicObjectEvents(this IEcsBuilder builder)
-        {
-            builder.EnableEvent<int>("OnDynamicObjectMoved");
-            builder.EnableEvent<int, int, int, float, float, float, float, float, float>("OnPlayerEditDynamicObject");
-            builder.EnableEvent<int, int, int, float, float, float>("OnPlayerSelectDynamicObject");
-            builder.EnableEvent<int, int, int, float, float, float>("OnPlayerShootDynamicObject");
+        return builder;
+    }
 
-            builder.UseMiddleware<EntityMiddleware>("OnDynamicObjectMoved", 0, StreamerEntities.DynamicObjectType, false);
-            builder.UseMiddleware<PlayerEditDynamicObjectMiddleware>("OnPlayerEditDynamicObject");
-            builder.UseMiddleware<PlayerSelectDynamicObjectMiddleware>("OnPlayerSelectDynamicObject");
-            builder.UseMiddleware<PlayerShootDynamicObjectMiddleware>("OnPlayerShootDynamicObject");
+    /// <summary>
+    ///     Enables all dynamic object related Streamer events.
+    /// </summary>
+    /// <param name="builder">The builder.</param>
+    /// <returns>The builder.</returns>
+    public static IEcsBuilder EnableDynamicObjectEvents(this IEcsBuilder builder)
+    {
+        builder.EnableEvent<int>("OnDynamicObjectMoved");
+        builder.EnableEvent<int, int, int, float, float, float, float, float, float>("OnPlayerEditDynamicObject");
+        builder.EnableEvent<int, int, int, float, float, float>("OnPlayerSelectDynamicObject");
+        builder.EnableEvent<int, int, int, float, float, float>("OnPlayerShootDynamicObject");
 
-            return builder;
-        }
+        builder.UseMiddleware<EntityMiddleware>("OnDynamicObjectMoved", 0, StreamerEntities.DynamicObjectType, false);
+        builder.UseMiddleware<PlayerEditDynamicObjectMiddleware>("OnPlayerEditDynamicObject");
+        builder.UseMiddleware<PlayerSelectDynamicObjectMiddleware>("OnPlayerSelectDynamicObject");
+        builder.UseMiddleware<PlayerShootDynamicObjectMiddleware>("OnPlayerShootDynamicObject");
 
-        /// <summary>
-        /// Enables all dynamic pickup related Streamer events.
-        /// </summary>
-        /// <param name="builder">The builder.</param>
-        /// <returns>The builder.</returns>
-        public static IEcsBuilder EnableDynamicPickupEvents(this IEcsBuilder builder)
-        {
-            builder.EnableEvent<int, int>("OnPlayerPickUpDynamicPickup");
+        return builder;
+    }
 
-            builder.UseMiddleware<PlayerPickupDynamicPickupMiddleware>("OnPlayerPickUpDynamicPickup");
+    /// <summary>
+    ///     Enables all dynamic pickup related Streamer events.
+    /// </summary>
+    /// <param name="builder">The builder.</param>
+    /// <returns>The builder.</returns>
+    public static IEcsBuilder EnableDynamicPickupEvents(this IEcsBuilder builder)
+    {
+        builder.EnableEvent<int, int>("OnPlayerPickUpDynamicPickup");
 
-            return builder;
-        }
+        builder.UseMiddleware<PlayerPickupDynamicPickupMiddleware>("OnPlayerPickUpDynamicPickup");
 
-        /// <summary>
-        /// Enables all dynamic checkpoint related Streamer events.
-        /// </summary>
-        /// <param name="builder">The builder.</param>
-        /// <returns>The builder.</returns>
-        public static IEcsBuilder EnableDynamicCheckpointEvents(this IEcsBuilder builder)
-        {
-            builder.EnableEvent<int, int>("OnPlayerEnterDynamicCP");
-            builder.EnableEvent<int, int>("OnPlayerLeaveDynamicCP");
+        return builder;
+    }
 
-            builder.UseMiddleware<PlayerEnterDynamicCheckpointMiddleware>("OnPlayerEnterDynamicCP");
-            builder.UseMiddleware<PlayerLeaveDynamicCheckpointMiddleware>("OnPlayerLeaveDynamicCP");
+    /// <summary>
+    ///     Enables all dynamic checkpoint related Streamer events.
+    /// </summary>
+    /// <param name="builder">The builder.</param>
+    /// <returns>The builder.</returns>
+    public static IEcsBuilder EnableDynamicCheckpointEvents(this IEcsBuilder builder)
+    {
+        builder.EnableEvent<int, int>("OnPlayerEnterDynamicCP");
+        builder.EnableEvent<int, int>("OnPlayerLeaveDynamicCP");
 
-            return builder;
-        }
+        builder.UseMiddleware<PlayerEnterDynamicCheckpointMiddleware>("OnPlayerEnterDynamicCP");
+        builder.UseMiddleware<PlayerLeaveDynamicCheckpointMiddleware>("OnPlayerLeaveDynamicCP");
 
-        /// <summary>
-        /// Enables all dynamic race checkpoint related Streamer events.
-        /// </summary>
-        /// <param name="builder">The builder.</param>
-        /// <returns>The builder.</returns>
-        public static IEcsBuilder EnableDynamicRaceCheckpointEvents(this IEcsBuilder builder)
-        {
-            builder.EnableEvent<int, int>("OnPlayerEnterDynamicRaceCP");
-            builder.EnableEvent<int, int>("OnPlayerLeaveDynamicRaceCP");
+        return builder;
+    }
 
-            builder.UseMiddleware<PlayerEnterDynamicRaceCheckpointMiddleware>("OnPlayerEnterDynamicRaceCP");
-            builder.UseMiddleware<PlayerLeaveDynamicRaceCheckpointMiddleware>("OnPlayerLeaveDynamicRaceCP");
+    /// <summary>
+    ///     Enables all dynamic race checkpoint related Streamer events.
+    /// </summary>
+    /// <param name="builder">The builder.</param>
+    /// <returns>The builder.</returns>
+    public static IEcsBuilder EnableDynamicRaceCheckpointEvents(this IEcsBuilder builder)
+    {
+        builder.EnableEvent<int, int>("OnPlayerEnterDynamicRaceCP");
+        builder.EnableEvent<int, int>("OnPlayerLeaveDynamicRaceCP");
 
-            return builder;
-        }
+        builder.UseMiddleware<PlayerEnterDynamicRaceCheckpointMiddleware>("OnPlayerEnterDynamicRaceCP");
+        builder.UseMiddleware<PlayerLeaveDynamicRaceCheckpointMiddleware>("OnPlayerLeaveDynamicRaceCP");
 
-        /// <summary>
-        /// Enables all dynamic area related Streamer events.
-        /// </summary>
-        /// <param name="builder">The builder.</param>
-        /// <returns>The builder.</returns>
-        public static IEcsBuilder EnableDynamicAreaEvents(this IEcsBuilder builder)
-        {
-            builder.EnableEvent<int, int>("OnPlayerEnterDynamicArea");
-            builder.EnableEvent<int, int>("OnPlayerLeaveDynamicArea");
+        return builder;
+    }
 
-            builder.UseMiddleware<PlayerEnterDynamicAreaMiddleware>("OnPlayerEnterDynamicArea");
-            builder.UseMiddleware<PlayerLeaveDynamicAreaMiddleware>("OnPlayerLeaveDynamicArea");
+    /// <summary>
+    ///     Enables all dynamic area related Streamer events.
+    /// </summary>
+    /// <param name="builder">The builder.</param>
+    /// <returns>The builder.</returns>
+    public static IEcsBuilder EnableDynamicAreaEvents(this IEcsBuilder builder)
+    {
+        builder.EnableEvent<int, int>("OnPlayerEnterDynamicArea");
+        builder.EnableEvent<int, int>("OnPlayerLeaveDynamicArea");
 
-            return builder;
-        }
+        builder.UseMiddleware<PlayerEnterDynamicAreaMiddleware>("OnPlayerEnterDynamicArea");
+        builder.UseMiddleware<PlayerLeaveDynamicAreaMiddleware>("OnPlayerLeaveDynamicArea");
+
+        return builder;
     }
 }

@@ -12,7 +12,7 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(IsLibrary)' == 'True'">
-    <OutputPath>..\..\bin\$(Configuration)\</OutputPath>
+    <BaseOutputPath>..\..\bin\</BaseOutputPath>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IsPackable>true</IsPackable>
   </PropertyGroup>
@@ -35,7 +35,7 @@
     <PackageTags>gta samp sampsharp</PackageTags>
     <PackageId>$(AssemblyName)</PackageId>
     <Product>$(AssemblyName)</Product>
-    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <PublishRepositoryUrl Condition="'$(GITHUB_ACTIONS)' == 'true'">true</PublishRepositoryUrl>
   </PropertyGroup>
 
   <PropertyGroup Label="Versioning">
@@ -62,10 +62,10 @@
   </PropertyGroup>
 
   <ItemGroup Condition="'$(IsTestProject)' != 'True' and '$(MSBuildProjectExtension)' == '.csproj'">
-      <PackageReference Include="SonarAnalyzer.CSharp" Version="8.32.0.39516">
-        <PrivateAssets>all</PrivateAssets>
-        <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
-      </PackageReference>
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="8.32.0.39516">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
   </ItemGroup>
 
   <!-- Symbols / source linking  -->
@@ -74,16 +74,22 @@
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
 
-  <PropertyGroup Label="SourceLink">
+  <PropertyGroup Label="SourceLink" Condition="'$(GITHUB_ACTIONS)' == 'true'">
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
   </PropertyGroup>
 
-  <ItemGroup Condition="'$(IsLibrary)' == 'True'">
+  <ItemGroup Condition="'$(IsLibrary)' == 'True' and '$(GITHUB_ACTIONS)' == 'true'">
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="1.1.1" PrivateAssets="All"/>
   </ItemGroup>
 
   <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
+
+  <!-- Detect UseLocalForks from parent VSRP build context -->
+  <PropertyGroup>
+    <UseLocalForks Condition="'$(UseLocalForks)' == ''">false</UseLocalForks>
+  </PropertyGroup>
+
 
 </Project>

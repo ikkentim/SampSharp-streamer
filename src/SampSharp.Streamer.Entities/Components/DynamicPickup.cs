@@ -17,49 +17,47 @@ using System;
 using SampSharp.Entities;
 using SampSharp.Entities.SAMP;
 
-namespace SampSharp.Streamer.Entities
+namespace SampSharp.Streamer.Entities;
+
+/// <summary>
+///     Represents a component which provides the data and functionality of an dynamic pickup.
+/// </summary>
+public sealed class DynamicPickup : Component
 {
-    /// <summary>
-    /// Represents a component which provides the data and functionality of an dynamic pickup.
-    /// </summary>
-    public sealed class DynamicPickup : Component
+    private DynamicPickup(Vector3 position)
     {
-        private DynamicPickup(Vector3 position)
-        {
-            Position = position;
-        }
-
-        /// <summary>
-        /// Gets whether this dynamic pickup is valid.
-        /// </summary>
-        public bool IsValid => GetComponent<NativeDynamicPickup>().IsValidDynamicPickup();
-
-        /// <summary>
-        /// Gets the position of this pickup.
-        /// </summary>
-        public Vector3 Position { get; }
-
-        /// <summary>
-        ///     The toggle pickup for specific player.
-        /// </summary>
-        /// <param name="player">The player to toggle (or not) the pickup.</param>
-        /// <param name="toggle">TRUE to toggle.</param>
-        /// <returns>
-        ///     <see cref="bool"/>
-        /// </returns>
-        public bool ToggleForPlayer(Player player, bool toggle)
-        {
-            if (player == null)
-                throw new ArgumentNullException(nameof(player));
-
-            return GetComponent<NativeDynamicWorldObject>().ToggleItem(
-                player.Entity.Handle, (int)StreamerType.Pickup, this.Entity.Handle, toggle);
-        }
-
-        /// <inheritdoc />
-        protected override void OnDestroyComponent()
-        {
-            GetComponent<NativeDynamicPickup>().DestroyDynamicPickup();
-        }
+        Position = position;
     }
+
+    /// <summary>
+    ///     Gets whether this dynamic pickup is valid.
+    /// </summary>
+    public bool IsValid => GetComponent<NativeDynamicPickup>().IsValidDynamicPickup();
+
+    /// <summary>
+    ///     Gets the position of this pickup.
+    /// </summary>
+    public Vector3 Position { get; }
+
+    /// <summary>
+    ///     The toggle pickup for specific player.
+    /// </summary>
+    /// <param name="player">The player to toggle (or not) the pickup.</param>
+    /// <param name="toggle">TRUE to toggle.</param>
+    /// <returns>
+    ///     <see cref="bool" />
+    /// </returns>
+    public bool ToggleForPlayer(Player player, bool toggle)
+    {
+        if (player == null)
+        {
+            throw new ArgumentNullException(nameof(player));
+        }
+
+        return GetComponent<NativeDynamicWorldObject>().ToggleItem(
+            player.Entity.Handle, (int)StreamerType.Pickup, Entity.Handle, toggle);
+    }
+
+    /// <inheritdoc />
+    protected override void OnDestroyComponent() => GetComponent<NativeDynamicPickup>().DestroyDynamicPickup();
 }
