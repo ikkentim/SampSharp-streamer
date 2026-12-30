@@ -174,7 +174,7 @@ namespace SampSharp.Streamer.World
         {
             AssertNotDisposed();
 
-            return Internal.GetDynamicPolygonNumberPoints(Id);
+            return AreaType == AreaType.Polygon ? Internal.GetDynamicPolygonNumberPoints(Id) : 0;
         }
 
         public static IEnumerable<DynamicArea> GetAreasForPoint(Vector3 point)

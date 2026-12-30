@@ -111,7 +111,7 @@ namespace SampSharp.Streamer.World
         {
             var id = Internal.GetPlayerVisibleDynamicCP(player.Id);
 
-            return id < 0 ? null : FindOrCreate(id);
+            return id <= 0 ? null : Find(id);
         }
 
         public static void ToggleAllItems(BasePlayer player, bool toggle, DynamicCheckpoint[] exceptions)

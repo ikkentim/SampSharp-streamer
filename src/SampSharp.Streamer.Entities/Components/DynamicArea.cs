@@ -63,7 +63,7 @@ namespace SampSharp.Streamer.Entities
         /// </summary>
         public int GetPointsCount()
         {
-            return GetComponent<NativeDynamicArea>().GetDynamicPolygonNumberPoints();
+            return AreaType == AreaType.Polygon ? GetComponent<NativeDynamicArea>().GetDynamicPolygonNumberPoints() : 0;
         }
 
         /// <summary>

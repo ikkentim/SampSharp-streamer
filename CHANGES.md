@@ -6,7 +6,10 @@
 - Fixed the stream distance and draw distance of dynamic objects created with multiple worlds, interiors or players being swapped
 - Fixed `ToggleAllForPlayer` of dynamic areas, checkpoints and race checkpoints
 - Fixed `GetNoCameraCollision`, `RemoveMaterial` and `RemoveMaterialText` of dynamic objects throwing an exception
-- Fixed `GetPriority` not returning all stream types
+- Fixed the `StreamIn`, `StreamOut` and `PlayerGiveDamage` events of `DynamicActor` never being raised
+- Fixed `GetPriority` always returning `Object` for every entry
+- Fixed `GetPlayerVisibleDynamicCheckpoint` throwing an exception when no checkpoint is visible
+- Fixed an exception when the points of an area which is not a polygon are requested
 - Fixed queries for areas, points or array data throwing an exception when the result is empty
 - Fixed dynamic map icons in SampSharp.Streamer.Entities being registered as race checkpoints
 - Fixed `AttachCameraTo`, `NoCameraCol`, `SetNoCameraCol` and `IsAnyPlayerInAnyArea` in SampSharp.Streamer.Entities
