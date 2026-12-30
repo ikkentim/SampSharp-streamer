@@ -10,4 +10,4 @@ A wrapper of the popular SA-MP streamer plugin for SampSharp.
 
 SampSharp.Streamer is licensed under the [Apache License 2.0](LICENSE).
 
-The NuGet packages of versions 0.10.0-alpha1 and 0.10.0 declare the MIT license in their metadata.
+The NuGet packages of versions 0.10.0-alpha1 and 0.10.0 erroneously declare the MIT license in their metadata.
