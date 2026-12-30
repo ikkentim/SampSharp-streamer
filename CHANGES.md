@@ -1,3 +1,18 @@
+### 0.12.0
+- Updated for SampSharp 0.12.0. The libraries now target .NET 6 and .NET 10 instead of .NET Standard 2.1
+- Added dynamic actors to SampSharp.Streamer.Entities (#22)
+- Added wrappers for more native functions in SampSharp.Streamer.Entities, such as `SetRadiusMultiplier` and the update functions
+- Fixed the `*Ex` functions for dynamic areas passing the priority in the wrong position (#23)
+- Fixed the stream distance and draw distance of dynamic objects created with multiple worlds, interiors or players being swapped
+- Fixed `ToggleAllForPlayer` of dynamic areas, checkpoints and race checkpoints
+- Fixed `GetNoCameraCollision`, `RemoveMaterial` and `RemoveMaterialText` of dynamic objects throwing an exception
+- Fixed `GetPriority` not returning all stream types
+- Fixed queries for areas, points or array data throwing an exception when the result is empty
+- Fixed dynamic map icons in SampSharp.Streamer.Entities being registered as race checkpoints
+- Fixed `AttachCameraTo`, `NoCameraCol`, `SetNoCameraCol` and `IsAnyPlayerInAnyArea` in SampSharp.Streamer.Entities
+- Fixed dynamic areas being destroyed immediately in SampSharp.Streamer.Entities (#25)
+- Changed the `InvalidId` constants in SampSharp.Streamer.Entities to `0`, the invalid identifier of the streamer plugin
+
 ### 0.10.0-alpha1
 - Added SampSharp.Streamer.Entities. Please note not every single streamer function is available yet in the API. Thanks @Eidorian for setting this up! (#20)
 - Updated for streamer 2.9.5

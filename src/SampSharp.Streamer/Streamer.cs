@@ -292,7 +292,7 @@ namespace SampSharp.Streamer
 
         public StreamType[] GetPriority()
         {
-            var types = new int[(int)StreamType.Area + 1];
+            var types = new int[(int)StreamType.Actor + 1];
             Internal.GetTypePriority(types, types.Length);
             return types.Select(t => (StreamType)t).ToArray();
         }

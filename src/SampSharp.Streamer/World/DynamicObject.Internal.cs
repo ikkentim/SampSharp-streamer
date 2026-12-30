@@ -33,7 +33,7 @@ namespace SampSharp.Streamer.World
 
             [NativeMethod(14, 15, 16, 17)]
             public virtual int CreateDynamicObjectEx(int modelid, float x, float y, float z, float rx, float ry,
-                float rz, float drawdistance, float streamdistance, int[] worlds, int[] interiors, int[] players,
+                float rz, float streamdistance, float drawdistance, int[] worlds, int[] interiors, int[] players,
                 int[] areas, int priority, int maxworlds, int maxinteriors, int maxplayers, int maxareas)
             {
                 throw new NativeNotImplementedException();
@@ -182,19 +182,19 @@ namespace SampSharp.Streamer.World
             }
 
             [NativeMethod]
-            public bool GetDynamicObjectNoCameraCol(int id)
+            public virtual bool GetDynamicObjectNoCameraCol(int objectid)
             {
                 throw new NativeNotImplementedException();
             }
             
             [NativeMethod]
-            public bool RemoveDynamicObjectMaterial(int objectid, int materialindex)
+            public virtual bool RemoveDynamicObjectMaterial(int objectid, int materialindex)
             {
                 throw new NativeNotImplementedException();
             }
 
             [NativeMethod]
-            public bool RemoveDynamicObjectMaterialText(int objectid, int materialindex)
+            public virtual bool RemoveDynamicObjectMaterialText(int objectid, int materialindex)
             {
                 throw new NativeNotImplementedException();
             }

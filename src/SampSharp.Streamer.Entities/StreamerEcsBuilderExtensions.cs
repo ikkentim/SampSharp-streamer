@@ -38,7 +38,8 @@ namespace SampSharp.Streamer.Entities
                 .EnableDynamicPickupEvents()
                 .EnableDynamicCheckpointEvents()
                 .EnableDynamicRaceCheckpointEvents()
-                .EnableDynamicAreaEvents();
+                .EnableDynamicAreaEvents()
+                .EnableDynamicActorEvents();
 
             return builder;
         }
@@ -59,6 +60,24 @@ namespace SampSharp.Streamer.Entities
             builder.UseMiddleware<PlayerEditDynamicObjectMiddleware>("OnPlayerEditDynamicObject");
             builder.UseMiddleware<PlayerSelectDynamicObjectMiddleware>("OnPlayerSelectDynamicObject");
             builder.UseMiddleware<PlayerShootDynamicObjectMiddleware>("OnPlayerShootDynamicObject");
+
+            return builder;
+        }
+
+        /// <summary>
+        /// Enables all dynamic actor related Streamer events.
+        /// </summary>
+        /// <param name="builder">The builder.</param>
+        /// <returns>The builder.</returns>
+        public static IEcsBuilder EnableDynamicActorEvents(this IEcsBuilder builder)
+        {
+            builder.EnableEvent<int, int, float, int, int>("OnPlayerGiveDamageDynamicActor");
+            builder.EnableEvent<int, int>("OnDynamicActorStreamIn");
+            builder.EnableEvent<int, int>("OnDynamicActorStreamOut");
+
+            builder.UseMiddleware<PlayerGiveDamageDynamicActorMiddleware>("OnPlayerGiveDamageDynamicActor");
+            builder.UseMiddleware<DynamicActorStreamMiddleware>("OnDynamicActorStreamIn");
+            builder.UseMiddleware<DynamicActorStreamMiddleware>("OnDynamicActorStreamOut");
 
             return builder;
         }

@@ -89,7 +89,7 @@ namespace SampSharp.Streamer.World
             }
 
             [NativeMethod]
-            public virtual int TogglePlayerAllDynamicAreas(int playerid, bool toggle)
+            public virtual int TogglePlayerAllDynamicAreas(int playerid, bool toggle, int[] exceptions, int maxexceptions)
             {
                 throw new NativeNotImplementedException();
             }
@@ -198,38 +198,39 @@ namespace SampSharp.Streamer.World
             }
 
 
-            [NativeMethod]
+            [NativeMethod(7, 8, 9)]
             public virtual int CreateDynamicCircleEx(float x, float y, float size, int[] worlds, int[] interiors,
-                int[] players, int maxworlds, int maxinteriors, int maxplayers, int priority)
+                int[] players, int priority, int maxworlds, int maxinteriors, int maxplayers)
             {
                 throw new NativeNotImplementedException();
             }
 
-            [NativeMethod]
+            [NativeMethod(8, 9, 10)]
             public virtual int CreateDynamicRectangleEx(float minx, float miny, float maxx, float maxy, int[] worlds,
-                int[] interiors, int[] players, int maxworlds, int maxinteriors, int maxplayers, int priority)
+                int[] interiors, int[] players, int priority, int maxworlds, int maxinteriors, int maxplayers)
             {
                 throw new NativeNotImplementedException();
             }
 
-            [NativeMethod]
+            [NativeMethod(8, 9, 10)]
             public virtual int CreateDynamicSphereEx(float x, float y, float z, float size, int[] worlds,
-                int[] interiors, int[] players, int maxworlds, int maxinteriors, int maxplayers, int priority)
+                int[] interiors, int[] players, int priority, int maxworlds, int maxinteriors, int maxplayers)
             {
                 throw new NativeNotImplementedException();
             }
 
-            [NativeMethod]
+            [NativeMethod(10, 11, 12)]
             public virtual int CreateDynamicCubeEx(float minx, float miny, float minz, float maxx, float maxy,
-                float maxz, int[] worlds, int[] interiors, int[] players, int maxworlds, int maxinteriors,
-                int maxplayers, int priority)
+                float maxz, int[] worlds, int[] interiors, int[] players, int priority, int maxworlds,
+                int maxinteriors, int maxplayers)
             {
                 throw new NativeNotImplementedException();
             }
 
-            [NativeMethod]
+            [NativeMethod(3, 8, 9, 10)]
             public virtual int CreateDynamicPolygonEx(float[] points, float minz, float maxz, int maxpoints,
-                int[] worlds, int[] interiors, int[] players, int maxworlds, int maxinteriors, int maxplayers, int priority)
+                int[] worlds, int[] interiors, int[] players, int priority, int maxworlds, int maxinteriors,
+                int maxplayers)
             {
                 throw new NativeNotImplementedException();
             }

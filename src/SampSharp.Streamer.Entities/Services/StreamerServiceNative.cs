@@ -129,6 +129,17 @@ namespace SampSharp.Streamer.Entities
 
         #endregion
 
+        #region Actors
+
+        [NativeMethod]
+        public virtual int CreateDynamicActor(int modelid, float x, float y, float z, float r, bool invulnerable,
+            float health, int worldid, int interiorid, int playerid, float streamdistance, int areaid, int priority)
+        {
+            throw new NativeNotImplementedException();
+        }
+
+        #endregion
+
         #region Pickups
 
         [NativeMethod]

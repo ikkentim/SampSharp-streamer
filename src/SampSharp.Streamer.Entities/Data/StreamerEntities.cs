@@ -66,6 +66,22 @@ namespace SampSharp.Streamer.Entities
         public static readonly Guid DynamicAreaType = new Guid("0CEA86BA-978E-4289-913A-14433D8F9362");
 
         /// <summary>
+        ///     The Streamer dynamic actor entity type identifier.
+        /// </summary>
+        [EntityType]
+        public static readonly Guid DynamicActorType = new Guid("B7E4B0F2-3C6B-4C8E-9C1F-5F0A2D7E8A41");
+
+        /// <summary>
+        /// Gets a dynamic actor entity identifier based on an integer dynamic actor identifier.
+        /// </summary>
+        /// <param name="actorId">The dynamic actor identifier.</param>
+        /// <returns>The entity identifier.</returns>
+        public static EntityId GetDynamicActorId(int actorId)
+        {
+            return new EntityId(DynamicActorType, actorId);
+        }
+
+        /// <summary>
         /// Gets a dynamic object entity identifier based on an integer dynamic object identifier.
         /// </summary>
         /// <param name="objectId">The dynamic object identifier.</param>

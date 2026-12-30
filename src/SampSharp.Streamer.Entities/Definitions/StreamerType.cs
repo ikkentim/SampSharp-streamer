@@ -55,7 +55,6 @@ namespace SampSharp.Streamer.Entities
         /// <summary>
         /// A dynamic actor.
         /// </summary>
-        // TODO: Implement actor in SampSharp.Streamer.Entities.
         Actor = 7
     }
 }

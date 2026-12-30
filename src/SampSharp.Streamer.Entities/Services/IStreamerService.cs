@@ -219,6 +219,30 @@ namespace SampSharp.Streamer.Entities
 
         #endregion
 
+        #region Actors
+
+        /// <summary>
+        /// Creates a dynamic actor.
+        /// </summary>
+        /// <param name="modelId">The skin of the actor.</param>
+        /// <param name="position">The position.</param>
+        /// <param name="rotation">The facing angle.</param>
+        /// <param name="invulnerable">Whether the actor cannot be damaged.</param>
+        /// <param name="health">The health.</param>
+        /// <param name="virtualWorld">The virtual world, or -1 for all worlds.</param>
+        /// <param name="interior">The interior, or -1 for all interiors.</param>
+        /// <param name="player">The player to stream to, or <c>null</c> for all players.</param>
+        /// <param name="streamDistance">The stream distance.</param>
+        /// <param name="areaid">The dynamic area, or -1 for none.</param>
+        /// <param name="priority">The streaming priority.</param>
+        /// <param name="parent">The parent entity.</param>
+        /// <returns>The dynamic actor.</returns>
+        DynamicActor CreateDynamicActor(int modelId, Vector3 position, float rotation, bool invulnerable = true,
+            float health = 100.0f, int virtualWorld = 0, int interior = -1, Player player = null,
+            float streamDistance = 200.0f, int areaid = -1, int priority = 0, EntityId parent = default);
+
+        #endregion
+
         #region Pickups
 
         /// <summary>

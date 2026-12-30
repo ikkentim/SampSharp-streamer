@@ -104,7 +104,7 @@ namespace SampSharp.Streamer.World
             if (player == null)
                 throw new ArgumentNullException(nameof(player));
 
-            Internal.TogglePlayerAllDynamicCPs(player.Id, toggle);
+            Internal.TogglePlayerAllDynamicCPs(player.Id, toggle, new[] { -1 }, 1);
         }
 
         public static DynamicCheckpoint GetPlayerVisibleDynamicCheckpoint(BasePlayer player)

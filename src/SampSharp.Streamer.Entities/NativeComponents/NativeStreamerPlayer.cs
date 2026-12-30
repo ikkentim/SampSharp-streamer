@@ -36,6 +36,22 @@ namespace SampSharp.Streamer.Entities
 
         #endregion
 
+        #region Actors
+
+        [NativeMethod]
+        public virtual int GetPlayerTargetDynamicActor()
+        {
+            throw new NativeNotImplementedException();
+        }
+
+        [NativeMethod]
+        public virtual int GetPlayerCameraTargetDynActor()
+        {
+            throw new NativeNotImplementedException();
+        }
+
+        #endregion
+
         #region Checkpoints
 
         [NativeMethod]

@@ -42,7 +42,7 @@ namespace SampSharp.Streamer.World
             var pl = players?.Select(p => p.Id).ToArray() ?? new[] { -1 };
             var ar = areas?.Select(a => a.Id).ToArray() ?? new[] { -1 };
             Id = Internal.CreateDynamicObjectEx(modelid, position.X, position.Y, position.Z, rotation.X, rotation.Y,
-                rotation.Z, drawdistance, streamdistance, worlds, interiors, pl, ar, priority, worlds.Length, interiors.Length,
+                rotation.Z, streamdistance, drawdistance, worlds, interiors, pl, ar, priority, worlds.Length, interiors.Length,
                 pl.Length, ar.Length);
         }
 
