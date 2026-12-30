@@ -292,8 +292,7 @@ namespace SampSharp.Streamer
 
         public StreamType[] GetPriority()
         {
-            var types = new int[(int)StreamType.Area + 1];
-            Internal.GetTypePriority(types, types.Length);
+            Internal.GetTypePriority(out var types, (int)StreamType.Actor + 1);
             return types.Select(t => (StreamType)t).ToArray();
         }
 
@@ -328,7 +327,7 @@ namespace SampSharp.Streamer
             // Load the steamer controllers.
             var types = new[]
             {
-                typeof(DynamicAreaController), typeof(DynamicCheckpointController),
+                typeof(DynamicActorController), typeof(DynamicAreaController), typeof(DynamicCheckpointController),
                 typeof(DynamicMapIconController), typeof(DynamicObjectController), typeof(DynamicPickupController),
                 typeof(DynamicRaceCheckpointController), typeof(DynamicTextLabelController)
             };

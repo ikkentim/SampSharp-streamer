@@ -57,7 +57,7 @@ namespace SampSharp.Streamer.World
             }
 
             [NativeMethod]
-            public virtual int TogglePlayerAllDynamicCPs(int playerid, bool toggle)
+            public virtual int TogglePlayerAllDynamicCPs(int playerid, bool toggle, int[] exceptions, int maxexceptions)
             {
                 throw new NativeNotImplementedException();
             }

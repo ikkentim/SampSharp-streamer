@@ -72,6 +72,11 @@ namespace SampSharp.Streamer
                 maxlength = GetArrayDataLength(id, data);
             }
 
+            if (maxlength == 0)
+            {
+                return Array.Empty<int>();
+            }
+
             Streamer.Internal.GetArrayData((int)StreamType, id, (int)data, out var value, maxlength);
 
             return value;

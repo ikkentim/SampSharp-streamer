@@ -44,6 +44,28 @@ namespace SampSharp.Streamer.Entities
         }
 
         /// <summary>
+        /// Gets the dynamic actor the player is aiming at.
+        /// </summary>
+        /// <param name="player">The player.</param>
+        /// <returns>The dynamic actor, or <see cref="EntityId.Empty" /> if there is none.</returns>
+        public static EntityId GetTargetDynamicActor(this Player player)
+        {
+            var id = player.GetComponent<NativeStreamerPlayer>().GetPlayerTargetDynamicActor();
+            return id == NativeDynamicActor.InvalidId ? EntityId.Empty : StreamerEntities.GetDynamicActorId(id);
+        }
+
+        /// <summary>
+        /// Gets the dynamic actor the camera of the player is aiming at.
+        /// </summary>
+        /// <param name="player">The player.</param>
+        /// <returns>The dynamic actor, or <see cref="EntityId.Empty" /> if there is none.</returns>
+        public static EntityId GetCameraTargetDynamicActor(this Player player)
+        {
+            var id = player.GetComponent<NativeStreamerPlayer>().GetPlayerCameraTargetDynActor();
+            return id == NativeDynamicActor.InvalidId ? EntityId.Empty : StreamerEntities.GetDynamicActorId(id);
+        }
+
+        /// <summary>
         /// Gets the currently visible checkpoint for the player.
         /// </summary>
         /// <param name="player">The player.</param>
@@ -123,8 +145,14 @@ namespace SampSharp.Streamer.Entities
             if (player == null)
                 throw new ArgumentNullException(nameof(player));
 
+            var count = GetAreaCountForPlayer(player);
+            if (count <= 0)
+            {
+                return Enumerable.Empty<EntityId>();
+            }
+
             player.GetComponent<NativeStreamerPlayer>()
-                .GetPlayerDynamicAreas(out var areas, GetAreaCountForPlayer(player));
+                .GetPlayerDynamicAreas(out var areas, count);
 
             return areas.Select(StreamerEntities.GetDynamicAreaId);
         }

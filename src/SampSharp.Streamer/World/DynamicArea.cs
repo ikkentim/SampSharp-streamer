@@ -158,6 +158,8 @@ namespace SampSharp.Streamer.World
             AssertNotDisposed();
 
             var pointCount = GetPointsCount();
+            if (pointCount <= 0) yield break;
+
             Internal.GetDynamicPolygonPoints(Id, out var points, pointCount * 2);
 
             if (points == null) yield break;
@@ -172,12 +174,15 @@ namespace SampSharp.Streamer.World
         {
             AssertNotDisposed();
 
-            return Internal.GetDynamicPolygonNumberPoints(Id);
+            return AreaType == AreaType.Polygon ? Internal.GetDynamicPolygonNumberPoints(Id) : 0;
         }
 
         public static IEnumerable<DynamicArea> GetAreasForPoint(Vector3 point)
         {
-            Internal.GetDynamicAreasForPoint(point.X, point.Y, point.Z, out var areas, GetAreasForPointCount(point));
+            var count = GetAreasForPointCount(point);
+            if (count <= 0) yield break;
+
+            Internal.GetDynamicAreasForPoint(point.X, point.Y, point.Z, out var areas, count);
 
             if (areas == null) yield break;
 
@@ -197,7 +202,10 @@ namespace SampSharp.Streamer.World
 
         public static IEnumerable<DynamicArea> GetAreasForLine(Vector3 from, Vector3 to)
         {
-            Internal.GetDynamicAreasForLine(from.X, from.Y, from.Z, to.X, to.Y, to.Z, out var areas, GeAreasForLineCount(from, to));
+            var count = GeAreasForLineCount(from, to);
+            if (count <= 0) yield break;
+
+            Internal.GetDynamicAreasForLine(from.X, from.Y, from.Z, to.X, to.Y, to.Z, out var areas, count);
 
             if (areas == null) yield break;
 
@@ -253,9 +261,12 @@ namespace SampSharp.Streamer.World
             if (player == null)
                 throw new ArgumentNullException(nameof(player));
 
-            Internal.GetPlayerDynamicAreas(player.Id, out var areas, GetAreaCountForPlayer(player));
+            var count = GetAreaCountForPlayer(player);
+            if (count <= 0) return Enumerable.Empty<DynamicArea>();
 
-            return areas?.Select(FindOrCreate);
+            Internal.GetPlayerDynamicAreas(player.Id, out var areas, count);
+
+            return areas?.Select(FindOrCreate) ?? Enumerable.Empty<DynamicArea>();
         }
 
         public void ToggleForPlayer(BasePlayer player, bool toggle)
@@ -273,7 +284,7 @@ namespace SampSharp.Streamer.World
             if (player == null)
                 throw new ArgumentNullException(nameof(player));
 
-            Internal.TogglePlayerAllDynamicAreas(player.Id, toggle);
+            Internal.TogglePlayerAllDynamicAreas(player.Id, toggle, new[] { -1 }, 1);
         }
 
         protected override void Dispose(bool disposing)
@@ -315,7 +326,7 @@ namespace SampSharp.Streamer.World
             if (interiors == null) interiors = new[] { -1 };
             var pl = players?.Select(p => p.Id).ToArray() ?? new[] { -1 };
             return
-                FindOrCreate(func(arg1, arg2, arg3, worlds, interiors, pl, worlds.Length, interiors.Length, pl.Length, priority));
+                FindOrCreate(func(arg1, arg2, arg3, worlds, interiors, pl, priority, worlds.Length, interiors.Length, pl.Length));
         }
 
         private static DynamicArea CreateArea<T1, T2, T3, T4>(T1 arg1, T2 arg2, T3 arg3, T4 arg4, int[] worlds, int[] interiors, BasePlayer[] players,
@@ -325,8 +336,8 @@ namespace SampSharp.Streamer.World
             if (interiors == null) interiors = new[] { -1 };
             var pl = players?.Select(p => p.Id).ToArray() ?? new[] { -1 };
             return
-                FindOrCreate(func(arg1, arg2, arg3, arg4, worlds, interiors, pl, worlds.Length, interiors.Length,
-                    pl.Length, priority));
+                FindOrCreate(func(arg1, arg2, arg3, arg4, worlds, interiors, pl, priority, worlds.Length, interiors.Length,
+                    pl.Length));
         }
 
         private static DynamicArea CreateArea<T1, T2, T3, T4, T5, T6>(T1 arg1, T2 arg2, T3 arg3, T4 arg4, T5 arg5, T6 arg6, int[] worlds,
@@ -336,8 +347,8 @@ namespace SampSharp.Streamer.World
             if (interiors == null) interiors = new[] { -1 };
             var pl = players?.Select(p => p.Id).ToArray() ?? new[] { -1 };
             return
-                FindOrCreate(func(arg1, arg2, arg3, arg4, arg5, arg6, worlds, interiors, pl, worlds.Length, interiors.Length,
-                    pl.Length, priority));
+                FindOrCreate(func(arg1, arg2, arg3, arg4, arg5, arg6, worlds, interiors, pl, priority, worlds.Length,
+                    interiors.Length, pl.Length));
         }
 
         public static DynamicArea CreateCircle(float x, float y, float size, int worldid = -1, int interiorid = -1,

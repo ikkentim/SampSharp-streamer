@@ -1,33 +1,58 @@
-name: release
+name: Release
 
 on:
   push:
     tags:
-    - "*"
-  
+      - '[0-9]+.[0-9]+.[0-9]+*'
+
 jobs:
-  build:
+  release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
 
     steps:
-    - uses: actions/checkout@v2
+      - uses: actions/checkout@v6
 
-    - name: Set VERSION variable from tag
-      run: echo "VERSION=${GITHUB_REF/refs\/tags\//}" >> $GITHUB_ENV
+      - name: Set VERSION
+        run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_ENV
 
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v1
-      with:
-        dotnet-version: 6.0.x
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
 
-    - name: Restore dependencies
-      run: dotnet restore
+      - name: Build
+        run: dotnet build --configuration Release -p:CiVersion="${VERSION}"
 
-    - name: Build
-      run: dotnet build /p:CiVersion=${VERSION} --configuration Release --no-restore
+      - name: Pack
+        run: dotnet pack --configuration Release --no-build -p:CiVersion="${VERSION}" --output artifacts/packages
 
-    - name: Pack
-      run: dotnet pack --configuration Release --no-build --output bin
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: SampSharp.Streamer ${{ env.VERSION }}
+          draft: true
+          prerelease: ${{ contains(env.VERSION, '-') }}
+          files: |
+            artifacts/packages/*.nupkg
+            artifacts/packages/*.snupkg
+          fail_on_unmatched_files: true
 
-    - name: Push
-      run: dotnet nuget push bin/*.nupkg --source="https://api.nuget.org/v3/index.json" --api-key ${{secrets.NUGET_API_KEY}} --skip-duplicate
+      # Trusted Publishing: exchanges the OIDC token for a key which is valid for one hour. The policy on nuget.org names
+      # this workflow file.
+      - name: NuGet login
+        uses: NuGet/login@v1
+        id: nuget-login
+        with:
+          user: ikkentim
+
+      - name: Publish to NuGet
+        run: |
+          for pkg in artifacts/packages/*.nupkg; do
+            dotnet nuget push "$pkg" \
+              --source https://api.nuget.org/v3/index.json \
+              --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} \
+              --skip-duplicate
+          done

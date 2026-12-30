@@ -46,6 +46,8 @@ namespace SampSharp.Streamer.Entities
         public IEnumerable<Vector3> GetPolygonPoints()
         {
             var pointCount = GetPointsCount();
+            if (pointCount <= 0) yield break;
+
             GetComponent<NativeDynamicArea>().GetDynamicPolygonPoints(out var points, pointCount * 2);
 
             if (points == null) yield break;
@@ -61,7 +63,7 @@ namespace SampSharp.Streamer.Entities
         /// </summary>
         public int GetPointsCount()
         {
-            return GetComponent<NativeDynamicArea>().GetDynamicPolygonNumberPoints();
+            return AreaType == AreaType.Polygon ? GetComponent<NativeDynamicArea>().GetDynamicPolygonNumberPoints() : 0;
         }
 
         /// <summary>

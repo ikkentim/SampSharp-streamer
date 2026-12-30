@@ -211,6 +211,30 @@ namespace SampSharp.Streamer.Entities
 
         #endregion
 
+        #region Actors
+
+        /// <inheritdoc />
+        public DynamicActor CreateDynamicActor(int modelId, Vector3 position, float rotation, bool invulnerable = true,
+            float health = 100.0f, int virtualWorld = 0, int interior = -1, Player player = null,
+            float streamDistance = 200.0f, int areaid = -1, int priority = 0, EntityId parent = default)
+        {
+            var id = _native.CreateDynamicActor(modelId, position.X, position.Y, position.Z, rotation, invulnerable,
+                health, virtualWorld, interior, player ? player.Entity.Handle : -1, streamDistance, areaid, priority);
+
+            if (id == NativeDynamicActor.InvalidId)
+                throw new EntityCreationException();
+
+            var entity = StreamerEntities.GetDynamicActorId(id);
+            _entityManager.Create(entity, parent);
+
+            _entityManager.AddComponent<NativeDynamicActor>(entity);
+            _entityManager.AddComponent<NativeDynamicWorldObject>(entity);
+
+            return _entityManager.AddComponent<DynamicActor>(entity);
+        }
+
+        #endregion
+
         #region Pickups
 
         /// <inheritdoc />
@@ -294,7 +318,7 @@ namespace SampSharp.Streamer.Entities
             if (id == NativeDynamicMapIcon.InvalidId)
                 throw new EntityCreationException();
 
-            var entity = StreamerEntities.GetDynamicRaceCheckpointId(id);
+            var entity = StreamerEntities.GetDynamicMapIconId(id);
             _entityManager.Create(entity, parent);
 
             _entityManager.AddComponent<NativeDynamicMapIcon>(entity);

@@ -23,7 +23,7 @@ namespace SampSharp.Streamer.Entities
         /// <summary>
         ///     Identifier indicating the handle is invalid.
         /// </summary>
-        public const int InvalidId = 0xFFFF;
+        public const int InvalidId = 0;
 
         [NativeMethod]
         public virtual bool IsValidDynamicArea()
@@ -61,13 +61,13 @@ namespace SampSharp.Streamer.Entities
             throw new NativeNotImplementedException();
         }
 
-        [NativeMethod]
+        [NativeMethod(true)]
         public virtual bool IsAnyPlayerInAnyDynamicArea(bool recheck = false)
         {
             throw new NativeNotImplementedException();
         }
 
-        [NativeMethod]
+        [NativeMethod(true)]
         public virtual int GetPlayerNumberDynamicAreas(int playerid)
         {
             throw new NativeNotImplementedException();

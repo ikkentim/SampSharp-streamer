@@ -332,7 +332,7 @@ namespace SampSharp.Streamer
             }
 
             [NativeMethod(Function = "Streamer_GetTypePriority")]
-            public virtual int GetTypePriority(int[] types, int maxtypes)
+            public virtual int GetTypePriority(out int[] types, int maxtypes)
             {
                 throw new NativeNotImplementedException();
             }

@@ -23,7 +23,7 @@ namespace SampSharp.Streamer.Entities
         /// <summary>
         /// Identifier indicating the handle is invalid.
         /// </summary>
-        public const int InvalidId = 0xFFFF;
+        public const int InvalidId = 0;
 
         [NativeMethod]
         public virtual bool IsValidDynamicObject()
@@ -62,13 +62,13 @@ namespace SampSharp.Streamer.Entities
         }
 
         [NativeMethod]
-        public bool GetDynamicObjectNoCameraCol()
+        public virtual bool GetDynamicObjectNoCameraCol()
         {
             throw new NativeNotImplementedException();
         }
 
         [NativeMethod]
-        public bool SetDynamicObjectNoCameraCol()
+        public virtual bool SetDynamicObjectNoCameraCol()
         {
             throw new NativeNotImplementedException();
         }
@@ -91,7 +91,7 @@ namespace SampSharp.Streamer.Entities
             throw new NativeNotImplementedException();
         }
 
-        [NativeMethod]
+        [NativeMethod(IdentifiersIndex = 1)]
         public virtual int AttachCameraToDynamicObject(int playerid)
         {
             throw new NativeNotImplementedException();
