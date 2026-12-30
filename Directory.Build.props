@@ -31,7 +31,7 @@
 
   <PropertyGroup Label="Configure default package info" Condition="'$(IsLibrary)' == 'True'">
     <PackageProjectUrl>https://github.com/ikkentim/SampSharp-streamer</PackageProjectUrl>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageTags>gta samp sampsharp</PackageTags>
     <PackageId>$(AssemblyName)</PackageId>
     <Product>$(AssemblyName)</Product>
