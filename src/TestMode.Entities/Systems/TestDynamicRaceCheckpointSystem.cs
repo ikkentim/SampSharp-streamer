@@ -58,8 +58,9 @@ namespace TestMode.Entities.Systems
         }
 
         [PlayerCommand]
-        public void IsInRaceCPCommand(Player player, DynamicRaceCheckpoint dynamicRaceCheckpoint)
+        public void IsInRaceCPCommand(Player player, int dynamicRaceCheckpointId, IEntityManager entityManager)
         {
+            var dynamicRaceCheckpoint = entityManager.GetComponent<DynamicRaceCheckpoint>(StreamerEntities.GetDynamicRaceCheckpointId(dynamicRaceCheckpointId));
             bool isIn = player.IsInDynamicRaceCheckpoint(dynamicRaceCheckpoint);
             player.SendClientMessage($"IsInDynamicRaceCheckpoint {dynamicRaceCheckpoint.Entity.Handle} = {isIn}");
         }

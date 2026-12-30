@@ -42,8 +42,9 @@ namespace TestMode.Entities.Systems
         }
 
         [PlayerCommand]
-        public void DestroyPickupCommand(Player player, DynamicPickup dynamicPickup)
+        public void DestroyPickupCommand(Player player, int pickupId, IEntityManager entityManager)
         {
+            var dynamicPickup = entityManager.GetComponent<DynamicPickup>(StreamerEntities.GetDynamicPickupId(pickupId));
             dynamicPickup.DestroyEntity();
         }
     }

@@ -58,8 +58,9 @@ namespace TestMode.Entities.Systems
         }
 
         [PlayerCommand]
-        public void IsInCPCommand(Player player, DynamicCheckpoint dynamicCheckpoint)
+        public void IsInCPCommand(Player player, int dynamicCheckpointId, IEntityManager entityManager)
         {
+            var dynamicCheckpoint = entityManager.GetComponent<DynamicCheckpoint>(StreamerEntities.GetDynamicCheckpointId(dynamicCheckpointId));
             bool isIn = player.IsInDynamicCheckpoint(dynamicCheckpoint);
             player.SendClientMessage($"IsInDynamicCheckpoint {dynamicCheckpoint.Entity.Handle} = {isIn}");
         }

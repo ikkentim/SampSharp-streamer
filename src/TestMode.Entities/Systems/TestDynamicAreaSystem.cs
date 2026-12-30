@@ -114,16 +114,17 @@ namespace TestMode.Entities.Systems
         }
 
         [PlayerCommand]
-        public void IsInAreaCommand(Player player, DynamicArea dynamicArea)
+        public void IsInAreaCommand(Player player, int areaId, IEntityManager entityManager)
         {
+            var dynamicArea = entityManager.GetComponent<DynamicArea>(StreamerEntities.GetDynamicAreaId(areaId));
             bool isIn = player.IsPlayerInDynamicArea(dynamicArea);
             player.SendClientMessage($"IsPlayerInDynamicArea {dynamicArea.Entity.Handle} = {isIn}");
         }
 
         [PlayerCommand]
-        public void IsInAnyAreaCommand(Player player, bool recheck = false)
+        public void IsInAnyAreaCommand(Player player, int recheck = 0)
         {
-            bool isInAny = player.IsPlayerInAnyDynamicArea(recheck);
+            bool isInAny = player.IsPlayerInAnyDynamicArea(recheck != 0);
             player.SendClientMessage($"IsPlayerInAnyDynamicArea = {isInAny}");
         }
     }
